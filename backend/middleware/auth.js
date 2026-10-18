@@ -25,12 +25,7 @@ async function getTokenUser(req) {
 }
 
 async function authenticate(req) {
-  // Token authentication takes precedence over the shared legacy cookie.
-  const tokenUser = await getTokenUser(req);
-  if (tokenUser) {
-    return tokenUser;
-  }
-  return req.session?.user || null;
+  return await getTokenUser(req);
 }
 
 async function requireAuth(req, res, next) {

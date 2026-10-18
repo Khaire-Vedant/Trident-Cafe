@@ -84,11 +84,8 @@ router.patch('/', requireAuth, async (req, res) => {
     if (!rows.length) return res.status(404).json({ error: 'User not found' });
 
     const updated = rows[0];
-    // Keep this tab's in-memory legacy session coherent, but never use it as
-    // the source of identity for the profile route.
-    if (req.session?.user && String(req.session.user.id) === String(userId)) {
-      req.session.user.name = updated.name;
-    }
+  
+    
 
     req.app.get('io')?.emit('profile:updated', { userId: updated.id, user: updated });
     res.json({ message: 'Profile updated', user: updated });

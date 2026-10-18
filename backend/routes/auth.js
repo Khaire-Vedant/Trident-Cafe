@@ -44,7 +44,7 @@ router.post('/login', async (req, res) => {
     // Keep the legacy cookie session for compatibility, but the frontend uses
     // the tab-scoped token below. This prevents one browser tab from changing
     // another tab's authenticated role.
-    req.session.user = safeUser;
+  
 
     res.json({ user: safeUser, token: sessionToken, expiresAt });
   } catch (error) {
@@ -56,48 +56,55 @@ router.post('/login', async (req, res) => {
 router.post('/logout', async (req, res) => {
   try {
     const header = req.get('authorization') || '';
-    const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
-    await revokeToken(token);
+    const token = header.startsWith('Bearer ')
+      ? header.slice(7).trim()
+      : '';
 
-    // Also destroy the legacy cookie session. Other tabs using their own token
-    // remain authenticated because middleware authenticates them independently.
-    req.session.destroy(error => {
-      if (error) return res.status(500).json({ error: 'Unable to log out' });
-      res.clearCookie('connect.sid');
-      res.json({ message: 'Logged out' });
-    });
+    if (!token) {
+      return res.status(401).json({ error: 'Authentication token required' });
+    }
+
+    await revokeToken(token);
+    return res.json({ message: 'Logged out' });
   } catch (error) {
     console.error('Logout error:', error);
-    res.status(500).json({ error: 'Unable to log out' });
+    return res.status(500).json({ error: 'Unable to log out' });
   }
 });
 
 router.get('/me', async (req, res) => {
-  // The auth middleware is intentionally not required here so /me can report
-  // authentication status without changing the route contract.
   const header = req.get('authorization') || '';
-  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+  const token = header.startsWith('Bearer ')
+    ? header.slice(7).trim()
+    : '';
+
+  if (!token) {
+    return res.status(401).json({ error: 'Not authenticated' });
+  }
 
   try {
-    if (token) {
-      const [rows] = await db.query(
-        `SELECT u.id, u.username, u.name, u.role, u.status
-           FROM auth_sessions s
-           JOIN users u ON u.id = s.user_id
-          WHERE s.token_hash = ? AND s.revoked_at IS NULL AND s.expires_at > NOW()
-          LIMIT 1`,
-        [hashToken(token)]
-      );
-      if (!rows.length || rows[0].status !== 'active') return res.status(401).json({ error: 'Not authenticated' });
-      const { id, username, name, role } = rows[0];
-      return res.json({ user: { id, username, name, role } });
+    const [rows] = await db.query(
+      `SELECT u.id, u.username, u.name, u.role, u.status
+         FROM auth_sessions s
+         JOIN users u ON u.id = s.user_id
+        WHERE s.token_hash = ?
+          AND s.revoked_at IS NULL
+          AND s.expires_at > NOW()
+        LIMIT 1`,
+      [hashToken(token)]
+    );
+
+    if (!rows.length || rows[0].status !== 'active') {
+      return res.status(401).json({ error: 'Not authenticated' });
     }
 
-    if (!req.session.user) return res.status(401).json({ error: 'Not authenticated' });
-    return res.json({ user: req.session.user });
+    const { id, username, name, role } = rows[0];
+    return res.json({ user: { id, username, name, role } });
   } catch (error) {
     console.error('Auth check error:', error);
-    return res.status(500).json({ error: 'Unable to check authentication right now' });
+    return res.status(500).json({
+      error: 'Unable to check authentication right now'
+    });
   }
 });
 
