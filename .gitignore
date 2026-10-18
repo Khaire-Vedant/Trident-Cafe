@@ -1,0 +1,18 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and local files
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+
+# Database backups (keep schema and migration SQL files)
+trident_cafe_before_kitchen_update.sql
+database/backups/

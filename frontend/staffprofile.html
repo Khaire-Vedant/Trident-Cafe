@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Trident Cafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- STAFF THEME CSS --- */
+        :root {
+            --primary: #4E342E; --accent: #8D6E63; --bg: #f5f5f5; --white: #fff; --text: #333; --sidebar-width: 250px;
+            --green: #43a047;
+            --red: #e53935;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { display: flex; min-height: 100vh; background-color: var(--bg); color: var(--text); }
+
+        /* SIDEBAR */
+        .sidebar { width: var(--sidebar-width); background: var(--primary); color: var(--white); display: flex; flex-direction: column; position: fixed; height: 100vh; padding: 20px; }
+.brand {
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            letter-spacing: 0.5px;
+        }
+        .brand2 {
+            font-size: 20px;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            letter-spacing: 0.5px;}        .nav-links { flex: 1; }
+        .nav-links a { text-decoration: none; color: rgba(255,255,255,0.7); padding: 12px 15px; display: block; border-radius: 6px; margin-bottom: 5px; font-size: 14px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background: var(--accent); color: var(--white); padding-left: 20px; }
+        .logout-btn { margin-top: auto; text-align: center; color: #ffccbc; padding: 10px; }
+        .logout-btn:hover { background: var(--primary); color: white; }
+
+        /* MAIN CONTENT */
+        .main-content { margin-left: var(--sidebar-width); flex: 1; padding: 30px; display: flex; justify-content: center; align-items: center; }
+
+        /* PROFILE CARD */
+        .profile-card {
+            background: var(--white);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 5px solid var(--accent);
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            border: 3px solid #efebe9;
+        }
+
+        .profile-card h2 { color: var(--primary); margin-bottom: 5px; font-size: 22px; }
+        .role-badge { 
+            background: #e3f2fd; color: #1565c0; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; margin-bottom: 25px; display: inline-block;
+        }
+
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; color: #666; }
+        .input-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; transition: 0.3s; }
+        .input-group input:focus { border-color: var(--accent); outline: none; }
+        .input-group input[disabled] { background: #f9f9f9; color: #999; cursor: not-allowed; }
+
+        .btn-update {
+            background: var(--accent);
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+        .btn-update:hover { background: var(--primary); transform: translateY(-2px); }
+
+        /* MESSAGES */
+        .msg { padding: 12px; border-radius: 6px; margin-bottom: 20px; font-size: 14px; font-weight: 500; }
+        .msg.success { background: #e8f5e9; color: var(--green); }
+        .msg.error { background: #ffebee; color: var(--red); }
+    .password-wrap{position:relative}.password-wrap input{padding-right:44px}.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:auto!important;padding:4px!important;background:none!important;color:#555!important;border:0!important}.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+        .change-photo-btn { width:100%; padding:11px 14px; border:1px solid #d7ccc8; border-radius:8px; background:#fff; color:var(--primary); font-weight:600; cursor:pointer; transition:.2s; }
+        .change-photo-btn:hover { background:#f7f2f0; }
+        .photo-modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.5); z-index:9999; padding:20px; }
+        .photo-modal.visible { display:flex; }
+        .photo-dialog { width:min(420px,100%); background:#fff; border-radius:14px; padding:24px; box-shadow:0 20px 60px rgba(0,0,0,.3); text-align:center; }
+        .photo-dialog h3 { color:var(--primary); margin-bottom:8px; }
+        .photo-dialog p { color:#777; font-size:13px; margin-bottom:18px; }
+        .photo-dialog-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
+        .photo-dialog-actions button { padding:10px 16px; border-radius:8px; border:0; cursor:pointer; font-weight:600; }
+        .photo-cancel { background:#eee; color:#444; }
+        .photo-confirm { background:var(--primary); color:#fff; }
+</style>
+    <link rel="stylesheet" href="css/trident-ui-refresh.css">
+</head>
+<body data-auth-role="staff">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="brand">☕ Trident Cafe</div>
+        <div class="nav-links">
+            <a href="staffdashboard.html">Dashboard</a>
+            <a href="stafftables.html">New Order / Tables</a>
+            <a href="stafflive_orders.html">Kitchen Status</a>
+            <a href="staffhistory.html">My History</a>
+            <a href="#" class="active">My Profile</a>
+            <a href="/api/auth/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        
+        <div class="profile-card">
+            <!-- AVATAR -->
+            <div class="avatar" data-profile-avatar>A</div>
+
+            <h2 data-profile-name>Staff Member</h2>
+            
+
+            <!-- Sample Success Message -->
+
+            <!-- PROFILE FORM -->
+            <div class="msg" data-profile-message style="display:none"></div><form><div class="input-group"><label>Username / Login ID</label><input type="text" name="username" autocomplete="username" placeholder="Enter login ID"></div><div class="input-group"><label>Display Name</label><input type="text" name="name"></div><div class="input-group profile-picture-field"><label>Profile Picture</label><button type="button" class="change-photo-btn" data-change-photo>Change Profile Picture</button><input type="file" name="profile_image" accept="image/*" hidden></div><div class="input-group"><label>New Password</label><div class="password-wrap"><input type="password" name="password" placeholder="Leave blank to keep current"><button type="button" class="password-toggle" aria-label="Show password">👁</button></div></div><button type="submit" class="btn-update">Save Changes</button></form>
+        </div>
+
+    </div>
+
+<div class="photo-modal" data-photo-modal aria-hidden="true">
+  <div class="photo-dialog" role="dialog" aria-modal="true" aria-labelledby="photoDialogTitle">
+    <h3 id="photoDialogTitle">Change Profile Picture</h3>
+    <p>Select a new image. Your current profile picture will remain until you save the change.</p>
+    <div class="photo-dialog-actions"><button type="button" class="photo-cancel" data-photo-cancel>Cancel</button><button type="button" class="photo-confirm" data-photo-confirm>Choose Image</button></div>
+  </div>
+</div>
+<script src="js/auth.js"></script><script src="js/profile.js"></script>
+</body>
+</html>

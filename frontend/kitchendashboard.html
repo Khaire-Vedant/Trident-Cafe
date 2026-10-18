@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="15">
+    <title>Kitchen Display | Trident Cafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- UNIFIED THEME CSS --- */
+        :root { --primary: #4E342E; --accent: #8D6E63; --bg: #f5f5f5; --white: #fff; --text: #333; --sidebar-width: 250px; --orange: #FF7043; --green: #388e3c; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { display: flex; min-height: 100vh; background-color: var(--bg); color: var(--text); }
+
+        /* SIDEBAR */
+        .sidebar { width: var(--sidebar-width); background: var(--primary); color: var(--white); display: flex; flex-direction: column; position: fixed; height: 100vh; padding: 20px; }
+.brand {
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            letter-spacing: 0.5px;
+        }
+        .brand2 {
+            font-size: 20px;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            letter-spacing: 0.5px;}        .nav-links { flex: 1; }
+        .nav-links a { text-decoration: none; color: rgba(255,255,255,0.7); padding: 12px 15px; display: block; border-radius: 6px; margin-bottom: 5px; font-size: 15px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background: var(--accent); color: var(--white); padding-left: 20px; }
+        .logout-btn { margin-top: auto; text-align: center; color: #ffccbc; padding: 10px; }
+        .logout-btn:hover { background: #d32f2f; color: white; }
+
+        /* MAIN CONTENT */
+        .main-content { margin-left: var(--sidebar-width); flex: 1; padding: 30px; }
+        .welcome-banner {
+            background: linear-gradient(135deg, #3E2723, #5D4037);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(62, 39, 35, 0.3);
+        }
+        .welcome-banner h1 { font-size: 24px; margin-bottom: 5px; }
+        .welcome-banner p { opacity: 0.8; font-size: 14px; }
+
+
+        /* KITCHEN GRID */
+        .kitchen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .col-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; padding: 12px; border-radius: 8px; text-align: center; color: white; text-transform: uppercase; letter-spacing: 1px; }
+        .col-pending { background: var(--primary); }
+        .col-cooking { background: var(--primary); } /* Blue → Brown (#8D6E63) */
+
+        /* ORDER CARD */
+        .order-card { background: var(--white); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 5px solid #ddd; transition: transform 0.2s; }
+        .order-card:hover { transform: translateY(-2px); }
+        
+        .card-pending { border-left-color: var(--primary); }
+        .card-cooking { border-left-color: var(--accent); } /* Blue → Brown */
+
+        .card-header { display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed #eee; }
+        .table-badge { font-weight: 700; font-size: 18px; color: var(--primary); }
+        .time-badge { font-size: 13px; color: #777; background: #eee; padding: 2px 8px; border-radius: 4px; }
+
+        .item-list { list-style: none; margin-bottom: 20px; }
+        .item-list li { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 8px; color: #444; }
+        .qty { font-weight: 700; color: var(--primary); background: #fff3e0; padding: 2px 8px; border-radius: 4px; }
+
+        .btn-action { width: 100%; padding: 12px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; text-transform: uppercase; transition: 0.2s; color: white; }
+        .btn-start { background: var(--orange); } /* Brown → Orange (#FF7043) */
+        .btn-start:hover { background: #F57C00; }
+        .btn-ready { background: var(--green); } 
+        .btn-ready:hover { background: #2e7d32; }
+        
+        .empty-state { text-align: center; padding: 40px; color: #999; background: white; border-radius: 12px; border: 1px dashed #ccc; }
+    .user-info{padding:12px 8px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.1);}.user-info small{display:block;opacity:.7;font-size:11px}.user-info strong{display:block;margin-top:3px;font-size:13px;overflow-wrap:anywhere}</style>
+    <link rel="stylesheet" href="css/trident-ui-refresh.css">
+</head>
+<body data-auth-role="kitchen">
+
+    <div class="sidebar">
+        <div class="brand">☕ Trident Cafe</div>
+        <div class="user-info"><small>Logged in as</small><strong data-user-display>Loading...</strong></div>
+        <div class="nav-links">
+            <a href="#" class="active">Active Orders</a>
+            <a href="kitchenhistory.html">History</a>
+            <a href="kitchenprofile.html">Profile</a>
+            <a href="/api/auth/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="welcome-banner">
+            <h1>Chef Dashboard</h1>
+            <p>Check current orders, ready dishes, and production history in one place.
+
+</p>
+        </div>
+
+        <div class="kitchen-grid" id="kitchenOrders"><p style="color:#777">Loading kitchen orders…</p></div></div>
+    </div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/realtime.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/kitchen.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Status | Trident Cafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Shared CSS */
+        :root { --primary: #4E342E; --accent: #8D6E63; --bg: #f5f5f5; --white: #fff; --text: #333; --sidebar-width: 250px; --green: #388e3c; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { display: flex; min-height: 100vh; background-color: var(--bg); color: var(--text); }
+        .sidebar { width: var(--sidebar-width); background: var(--primary); color: var(--white); display: flex; flex-direction: column; position: fixed; height: 100vh; padding: 20px; }
+.brand {
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            letter-spacing: 0.5px;
+        }
+        .brand2 {
+            font-size: 20px;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            letter-spacing: 0.5px;}
+        .nav-links { flex: 1; }
+        .nav-links a { text-decoration: none; color: rgba(255,255,255,0.7); padding: 12px 15px; display: block; border-radius: 6px; margin-bottom: 5px; font-size: 14px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { background: var(--accent); color: var(--white); padding-left: 20px; }
+        .logout-btn { margin-top: auto; text-align: center; color: #ffccbc; padding: 10px; }
+        .logout-btn:hover { background: #d32f2f; color: white; }
+        .main-content { margin-left: var(--sidebar-width); flex: 1; padding: 30px; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .orders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        .order-card { background: var(--white); border-radius: 12px; padding: 0; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden; border-top: 5px solid #ccc; display: flex; flex-direction: column; }
+        .status-pending { border-top-color: #ff9800; } 
+        .status-cooking { border-top-color: #2196f3; } 
+        .status-ready { border-top-color: #4caf50; }
+        .card-header { padding: 15px 20px; background: #fafafa; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+        .card-body { padding: 20px; flex: 1; }
+        .item-list { list-style: none; margin-bottom: 15px; }
+        .item-list li { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; border-bottom: 1px dashed #eee; padding-bottom: 5px; }
+        .status-tag { text-align: center; padding: 10px; font-weight: 700; text-transform: uppercase; font-size: 13px; }
+        .tag-pending { background: #fff3e0; color: #ef6c00; }
+        .tag-cooking { background: #e3f2fd; color: #1565c0; }
+        .tag-ready { background: #e8f5e9; color: #2e7d32; }
+        
+        /* Payment Button */
+        .btn-complete {
+            width: 100%;
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .btn-complete:hover { background: #2e7d32; }
+    </style>
+    <link rel="stylesheet" href="css/trident-ui-refresh.css">
+</head>
+<body data-auth-role="staff">
+
+    <div class="sidebar">
+        <div class="brand">☕ Trident Cafe</div>
+        <div class="nav-links">
+            <a href="staffdashboard.html">Dashboard</a>
+            <a href="stafftables.html">New Order / Tables</a>
+            <a href="#" class="active">Kitchen Status</a>
+            <a href="staffhistory.html">My History</a>
+            <a href="staffprofile.html">My Profile</a>
+            <a href="/api/auth/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1><u>Kitchen Status</u></h1>
+            <button onclick="location.reload()" style="border:0;background:#eee;padding:8px 15px;border-radius:20px;color:#333;font-size:13px;cursor:pointer">🔄 Refresh</button>
+        </div>
+
+        <div class="orders-grid" id="ordersGrid"></div></div>
+    </div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/realtime.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>
