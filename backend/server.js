@@ -16,11 +16,20 @@ app.use(cors({ origin: true, credentials: true }));
 app.set('io', io);
 app.use(express.json({ limit: '6mb' }));
 app.use(express.urlencoded({ extended: true }));
+if (process.env.NODE_ENV === 'production' && !process.env.SESSION_SECRET) {
+  throw new Error('SESSION_SECRET must be configured in production');
+}
+
 app.use(session({
   secret: process.env.SESSION_SECRET || 'development-secret-change-me',
   resave: false,
   saveUninitialized: false,
-  cookie: { httpOnly: true, sameSite: 'lax', maxAge: 8 * 60 * 60 * 1000 }
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 8 * 60 * 60 * 1000
+  }
 }));
 
 app.use('/api/health', require('./routes/health'));
